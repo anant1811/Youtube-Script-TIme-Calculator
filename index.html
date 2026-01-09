@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Script Timing Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            margin-top: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .input-section {
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: end;
+        }
+
+        select {
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .results-section {
+            margin-top: 40px;
+            padding: 24px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .results-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .word-count {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #007bff;
+        }
+
+        .word-count-label {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .metric-value {
+            color: #007bff;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .sections-container {
+            margin-top: 24px;
+        }
+
+        .sections-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-sections {
+            background: none;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0;
+            transition: color 0.3s;
+        }
+
+        .toggle-sections:hover {
+            color: #0056b3;
+        }
+
+        .sections-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .section-item {
+            background: white;
+            padding: 16px;
+            border-radius: 6px;
+            border-left: 3px solid #007bff;
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: 16px;
+            align-items: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-number {
+            font-weight: 700;
+            color: #007bff;
+            font-size: 1.1rem;
+            min-width: 40px;
+        }
+
+        .section-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .section-words {
+            color: #999;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .section-time {
+            color: #007bff;
+            font-weight: 600;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .copy-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .copy-button {
+            width: 100%;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .empty-state-text {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            textarea {
+                min-height: 200px;
+            }
+
+            .section-item {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease-out;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏱️ YouTube Script Timing Calculator</h1>
+            <p class="subtitle">Calculate your video duration instantly</p>
+        </header>
+
+        <div class="input-section">
+            <form id="scriptForm">
+                <div class="form-group">
+                    <label for="scriptTextarea">Paste Your Script</label>
+                    <textarea 
+                        id="scriptTextarea" 
+                        placeholder="Paste your YouTube script here and watch the timing update in real-time..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <div class="controls">
+                        <div>
+                            <label for="paceSelect">Speaking Pace</label>
+                            <select id="paceSelect">
+                                <option value="120">Slow (120 words/min)</option>
+                                <option value="150" selected>Normal (150 words/min)</option>
+                                <option value="180">Fast (180 words/min)</option>
+                            </select>
+                        </div>
+                        <div class="button-group">
+                            <button type="button" class="btn-secondary" id="clearBtn">Clear Script</button>
+                            <button type="button" class="btn-primary" id="copyBtn">Copy Summary</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="resultsSection" class="results-section hidden">
+            <div class="results-header">
+                <div class="results-title">Timing Analysis</div>
+                <div>
+                    <div class="word-count" id="wordCount">0</div>
+                    <div class="word-count-label">words</div>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="metric-label">Total Duration</div>
+                    <div class="metric-value" id="totalDuration">0:00</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Per 100 Words</div>
+                    <div class="metric-value" id="perHundred">0:40</div>
+                </div>
+            </div>
+
+            <div class="sections-container">
+                <div class="sections-title">
+                    <span>Paragraph Breakdown</span>
+                    <button type="button" class="toggle-sections" id="toggleSections">Show</button>
+                </div>
+                <div id="sectionsList" class="sections-list hidden"></div>
+            </div>
+
+            <div class="copy-section">
+                <button type="button" class="btn-primary copy-button" id="copySummaryBtn">Copy Timing Summary</button>
+            </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <div class="empty-state-icon">📝</div>
+            <div class="empty-state-text">Paste your script to see timing analysis</div>
+        </div>
+    </div>
+
+    <script>
+        const scriptTextarea = document.getElementById('scriptTextarea');
+        const paceSelect = document.getElementById('paceSelect');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const emptyState = document.getElementById('emptyState');
+        const wordCountDisplay = document.getElementById('wordCount');
+        const totalDurationDisplay = document.getElementById('totalDuration');
+        const perHundredDisplay = document.getElementById('perHundred');
+        const sectionsList = document.getElementById('sectionsList');
+        const toggleSectionsBtn = document.getElementById('toggleSections');
+        const copySummaryBtn = document.getElementById('copySummaryBtn');
+
+        const STORAGE_KEY = 'youtubeScriptTimingCalculator';
+
+        // Initialize app
+        function init() {
+            loadFromStorage();
+            attachEventListeners();
+            calculateAndUpdate();
+        }
+
+        // Attach event listeners
+        function attachEventListeners() {
+            scriptTextarea.addEventListener('input', calculateAndUpdate);
+            paceSelect.addEventListener('change', calculateAndUpdate);
+            clearBtn.addEventListener('click', clearScript);
+            copyBtn.addEventListener('click', copyToClipboard);
+            toggleSectionsBtn.addEventListener('click', toggleSections);
+            copySummaryBtn.addEventListener('click', copySummary);
+        }
+
+        // Load from local storage
+        function loadFromStorage() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const data = JSON.parse(saved);
+                scriptTextarea.value = data.script || '';
+                paceSelect.value = data.pace || '150';
+            }
+        }
+
+        // Save to local storage
+        function saveToStorage() {
+            const data = {
+                script: scriptTextarea.value,
+                pace: paceSelect.value
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        // Count words
+        function countWords(text) {
+            return text.trim().split(/\s+/).filter(word => word.length > 0).length;
+        }
+
+        // Format time
+        function formatTime(minutes) {
+            const mins = Math.floor(minutes);
+            const secs = Math.round((minutes - mins) * 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Get paragraphs with word counts
+        function getParagraphs(text) {
+            return text
+                .split(/\n\n+/)
+                .map(para => para.trim())
+                .filter(para => para.length > 0)
+                .map(para => ({
+                    text: para,
+                    words: countWords(para)
+                }));
+        }
+
+        // Calculate and update results
+        function calculateAndUpdate() {
+            const script = scriptTextarea.value;
+            const pace = parseInt(paceSelect.value);
+
+            saveToStorage();
+
+            if (!script.trim()) {
+                resultsSection.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            resultsSection.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            const wordCount = countWords(script);
+            const totalMinutes = wordCount / pace;
+            const perHundredMinutes = 100 / pace;
+
+            // Update displays
+            wordCountDisplay.textContent = wordCount.toLocaleString();
+            totalDurationDisplay.textContent = formatTime(totalMinutes);
+            perHundredDisplay.textContent = formatTime(perHundredMinutes);
+
+            // Update sections
+            updateSections(script, pace);
+        }
+
+        // Update sections display
+        function updateSections(script, pace) {
+            const paragraphs = getParagraphs(script);
+
+            if (paragraphs.length === 0) {
+                sectionsList.innerHTML = '';
+                return;
+            }
+
+            sectionsList.innerHTML = paragraphs
+                .map((para, index) => {
+                    const minutes = (para.words / pace);
+                    const timeStr = formatTime(minutes);
+                    const text = para.text.substring(0, 100) + (para.text.length > 100 ? '...' : '');
+                    
+                    return `
+                        <div class="section-item">
+                            <div class="section-number">${index + 1}</div>
+                            <div class="section-text">${escapeHtml(text)}</div>
+                            <div class="section-words">${para.words} words</div>
+                            <div class="section-time">${timeStr}</div>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Toggle sections visibility
+        function toggleSections() {
+            sectionsList.classList.toggle('hidden');
+            toggleSectionsBtn.textContent = sectionsList.classList.contains('hidden') ? 'Show' : 'Hide';
+        }
+
+        // Clear script
+        function clearScript() {
+            if (scriptTextarea.value && !confirm('Are you sure you want to clear the script?')) {
+                return;
+            }
+            scriptTextarea.value = '';
+            localStorage.removeItem(STORAGE_KEY);
+            calculateAndUpdate();
+        }
+
+        // Copy summary to clipboard
+        function copySummary() {
+            if (!scriptTextarea.value.trim()) {
+                showToast('Nothing to copy');
+                return;
+            }
+
+            const pace = parseInt(paceSelect.value);
+            const script = scriptTextarea.value;
+            const wordCount = countWords(script);
+            const totalMinutes = wordCount / pace;
+            const perHundredMinutes = 100 / pace;
+            const paragraphs = getParagraphs(script);
+
+            let summary = `📊 YouTube Script Timing Summary\n`;
+            summary += `=====================================\n\n`;
+            summary += `Speaking Pace: ${paceSelect.options[paceSelect.selectedIndex].text}\n`;
+            summary += `Total Words: ${wordCount.toLocaleString()}\n`;
+            summary += `Total Duration: ${formatTime(totalMinutes)}\n`;
+            summary += `Per 100 Words: ${formatTime(perHundredMinutes)}\n\n`;
+
+            if (paragraphs.length > 0) {
+                summary += `Paragraph Breakdown:\n`;
+                summary += `-------------------------------------\n`;
+                paragraphs.forEach((para, index) => {
+                    const minutes = (para.words / pace);
+                    const timeStr = formatTime(minutes);
+                    summary += `Para ${index + 1}: ${para.words} words → ${timeStr}\n`;
+                });
+            }
+
+            navigator.clipboard.writeText(summary).then(() => {
+                showToast('Timing summary copied!');
+            }).catch(() => {
+                // Fallback
+                showToast('Copy failed, please try again');
+            });
+        }
+
+        // Copy to clipboard (old button)
+        function copyToClipboard() {
+            copySummary();
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
