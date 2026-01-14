@@ -3,7 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Script Timing Calculator</title>
+    <title>YouTube Script Timing Calculator - Estimate Video Duration</title>
+    <meta name="description" content="Free YouTube script timing calculator. Estimate your video duration from script text at slow, normal, or fast speaking paces. Get word count and paragraph-by-paragraph time breakdowns instantly.">
+    <meta name="keywords" content="youtube script calculator, video duration calculator, script timing tool, words per minute calculator, youtube video length estimator, speaking pace calculator">
+    <meta name="author" content="YouTube Script Timing Calculator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourdomain.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23007bff'/><circle cx='50' cy='50' r='35' fill='white'/><line x1='50' y1='50' x2='50' y2='25' stroke='%23007bff' stroke-width='4' stroke-linecap='round'/><line x1='50' y1='50' x2='68' y2='50' stroke='%23007bff' stroke-width='3' stroke-linecap='round'/><circle cx='50' cy='50' r='4' fill='%23007bff'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23007bff'/><circle cx='50' cy='50' r='35' fill='white'/><line x1='50' y1='50' x2='50' y2='25' stroke='%23007bff' stroke-width='4' stroke-linecap='round'/><line x1='50' y1='50' x2='68' y2='50' stroke='%23007bff' stroke-width='3' stroke-linecap='round'/><circle cx='50' cy='50' r='4' fill='%23007bff'/></svg>">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/">
+    <meta property="og:title" content="YouTube Script Timing Calculator - Estimate Video Duration">
+    <meta property="og:description" content="Free tool to calculate how long your YouTube script will take to speak. Supports slow, normal, and fast speaking paces with paragraph breakdowns.">
+    <meta property="og:image" content="https://yourdomain.com/og-image.png">
+    <meta property="og:site_name" content="YouTube Script Timing Calculator">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://yourdomain.com/">
+    <meta name="twitter:title" content="YouTube Script Timing Calculator - Estimate Video Duration">
+    <meta name="twitter:description" content="Free tool to calculate how long your YouTube script will take to speak. Supports slow, normal, and fast speaking paces.">
+    <meta name="twitter:image" content="https://yourdomain.com/twitter-image.png">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "YouTube Script Timing Calculator",
+        "description": "Calculate how long your YouTube script will take to speak at different paces",
+        "url": "https://yourdomain.com/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Word count analysis",
+            "Speaking pace selection (slow, normal, fast)",
+            "Total duration calculation",
+            "Paragraph-by-paragraph breakdown",
+            "Copy timing summary to clipboard",
+            "Local storage for script persistence"
+        ]
+    }
+    </script>
+
     <style>
         * {
             margin: 0;
@@ -369,13 +420,13 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container" role="main">
         <header>
             <h1>⏱️ YouTube Script Timing Calculator</h1>
             <p class="subtitle">Calculate your video duration instantly</p>
         </header>
 
-        <div class="input-section">
+        <section class="input-section" aria-label="Script input">
             <form id="scriptForm">
                 <div class="form-group">
                     <label for="scriptTextarea">Paste Your Script</label>
@@ -402,11 +453,11 @@
                     </div>
                 </div>
             </form>
-        </div>
+        </section>
 
-        <div id="resultsSection" class="results-section hidden">
+        <section id="resultsSection" class="results-section hidden" aria-label="Timing results">
             <div class="results-header">
-                <div class="results-title">Timing Analysis</div>
+                <h2 class="results-title">Timing Analysis</h2>
                 <div>
                     <div class="word-count" id="wordCount">0</div>
                     <div class="word-count-label">words</div>
@@ -425,23 +476,23 @@
             </div>
 
             <div class="sections-container">
-                <div class="sections-title">
+                <h3 class="sections-title">
                     <span>Paragraph Breakdown</span>
                     <button type="button" class="toggle-sections" id="toggleSections">Show</button>
-                </div>
+                </h3>
                 <div id="sectionsList" class="sections-list hidden"></div>
             </div>
 
             <div class="copy-section">
                 <button type="button" class="btn-primary copy-button" id="copySummaryBtn">Copy Timing Summary</button>
             </div>
-        </div>
+        </section>
 
-        <div id="emptyState" class="empty-state">
-            <div class="empty-state-icon">📝</div>
-            <div class="empty-state-text">Paste your script to see timing analysis</div>
+        <div id="emptyState" class="empty-state" aria-live="polite">
+            <div class="empty-state-icon" aria-hidden="true">📝</div>
+            <p class="empty-state-text">Paste your script to see timing analysis</p>
         </div>
-    </div>
+    </main>
 
     <script>
         const scriptTextarea = document.getElementById('scriptTextarea');
